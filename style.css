@@ -1,0 +1,338 @@
+/* ===============================
+   RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   BASE
+================================ */
+body {
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(135deg, #f7d9c4, #f3bfa4);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #4a2c1f;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===============================
+   DARK MODE
+================================ */
+body.dark {
+  background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+  color: #f3f3f3;
+}
+
+/* ===============================
+   APP CONTAINER
+================================ */
+.app {
+  max-width: 720px;
+  margin: auto;
+  background: #fffaf7;
+  border-radius: 28px;
+  padding: 34px 30px 36px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  transition: background 0.4s ease;
+}
+
+body.dark .app {
+  background: #2a2a2a;
+}
+
+/* ===============================
+   HEADER
+================================ */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+header h1 {
+  font-size: 56px;
+  letter-spacing: 1px;
+}
+
+#dark-toggle {
+  background: none;
+  border: none;
+  font-size: 38px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#dark-toggle:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* ===============================
+   DATE DISPLAY
+================================ */
+.date-day {
+  text-align: center;
+  font-size: 22px;
+  font-style: italic;
+  margin: 22px 0 26px;
+  color: #7a4a33;
+  opacity: 0.95;
+}
+
+body.dark .date-day {
+  color: #f2c9b2;
+}
+
+/* ===============================
+   PROGRESS BAR
+================================ */
+.progress {
+  height: 10px;
+  background: #f0d8c7;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+body.dark .progress {
+  background: #444;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f6a46c, #e07a5f);
+  transition: width 0.4s ease;
+}
+
+/* ===============================
+   FILTER CONTROLS
+================================ */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.controls button {
+  background: transparent;
+  border: 1.5px solid #e07a5f;
+  border-radius: 22px;
+  padding: 8px 18px;
+  font-size: 23px;
+  cursor: pointer;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+.controls button:hover {
+  background: #e07a5f;
+  color: white;
+}
+
+/* ===============================
+   TASK LIST
+================================ */
+.task-list {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+/* ===============================
+   TASK CARD
+================================ */
+.task {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  animation: fadeIn 0.35s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
+}
+
+body.dark .task {
+  background: #3a3a3a;
+}
+
+/* ===============================
+   PRIORITY STYLES
+================================ */
+.task.high { border-left: 6px solid #d62828; }
+.task.medium { border-left: 6px solid #f77f00; }
+.task.low { border-left: 6px solid #2a9d8f; }
+
+/* ===============================
+   TASK TEXT
+================================ */
+.task span {
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+/* ===============================
+   COMPLETED & OVERDUE
+================================ */
+.task.completed span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.task.overdue span {
+  color: #d62828;
+  font-weight: bold;
+}
+
+/* ===============================
+   TASK ACTION BUTTONS
+================================ */
+.task div button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 10px;
+  transition: transform 0.2s ease;
+}
+
+.task div button:hover {
+  transform: scale(1.25);
+}
+
+/* ===============================
+   ADD TASK FORM
+================================ */
+.add-task {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.add-task input,
+.add-task select {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid #e5c4b0;
+  font-size: 18px;
+  outline: none;
+  background: white;
+}
+
+body.dark .add-task input,
+body.dark .add-task select {
+  background: #3a3a3a;
+  color: white;
+  border-color: #555;
+}
+
+.add-task button {
+  background: linear-gradient(135deg, #e07a5f, #f6a46c);
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.add-task button:hover {
+  transform: scale(1.08);
+}
+
+/* ===============================
+   OPTION COLORS (limited support)
+================================ */
+#priority option[value="high"] {
+  color: #d62828;
+}
+
+#priority option[value="medium"] {
+  color: #f77f00;
+}
+
+#priority option[value="low"] {
+  color: #2a9d8f;
+}
+
+/* ===============================
+   DAY SELECTOR
+================================ */
+.days {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.days button {
+  background: transparent;
+  border: 1.5px solid #e07a5f;
+  border-radius: 22px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #4a2c1f;
+  transition: all 0.3s ease;
+}
+
+.days button:hover {
+  background: #e07a5f;
+  color: white;
+}
+
+body.dark .days button {
+  color: #f3f3f3;
+  border-color: #f2c9b2;
+}
+
+body.dark .days button:hover {
+  background: #f2c9b2;
+  color: #2a2a2a;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   MOBILE RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+  .app {
+    padding: 24px 20px;
+  }
+
+  header h1 {
+    font-size: 38px;
+  }
+
+  .task span {
+    font-size: 18px;
+  }
+}
